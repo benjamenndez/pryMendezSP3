@@ -46,16 +46,25 @@
             rbNacional = new RadioButton();
             rbImportado = new RadioButton();
             gbConsultar = new GroupBox();
+            lstDatos = new ListBox();
             btnConsultar = new Button();
             tbcDatos = new TabControl();
             tbRepuestos = new TabPage();
             tbConsultas = new TabPage();
-            lstDatos = new ListBox();
+            tbGrilla = new TabPage();
+            dgvDatos = new DataGridView();
+            colMarca = new DataGridViewTextBoxColumn();
+            colOrigen = new DataGridViewTextBoxColumn();
+            colNumero = new DataGridViewTextBoxColumn();
+            colPrecio = new DataGridViewTextBoxColumn();
+            colDescripcion = new DataGridViewTextBoxColumn();
             gbDatosRepuestos.SuspendLayout();
             gbConsultar.SuspendLayout();
             tbcDatos.SuspendLayout();
             tbRepuestos.SuspendLayout();
             tbConsultas.SuspendLayout();
+            tbGrilla.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
             SuspendLayout();
             // 
             // cmbMarca
@@ -238,6 +247,15 @@
             gbConsultar.TabStop = false;
             gbConsultar.Text = "Consultar";
             // 
+            // lstDatos
+            // 
+            lstDatos.FormattingEnabled = true;
+            lstDatos.ItemHeight = 15;
+            lstDatos.Location = new Point(19, 161);
+            lstDatos.Name = "lstDatos";
+            lstDatos.Size = new Size(195, 124);
+            lstDatos.TabIndex = 9;
+            // 
             // btnConsultar
             // 
             btnConsultar.BackColor = SystemColors.InactiveCaption;
@@ -252,7 +270,8 @@
             // 
             tbcDatos.Controls.Add(tbRepuestos);
             tbcDatos.Controls.Add(tbConsultas);
-            tbcDatos.Location = new Point(76, 40);
+            tbcDatos.Controls.Add(tbGrilla);
+            tbcDatos.Location = new Point(40, 27);
             tbcDatos.Name = "tbcDatos";
             tbcDatos.SelectedIndex = 0;
             tbcDatos.Size = new Size(310, 400);
@@ -292,21 +311,56 @@
             tbConsultas.Text = "Consultas";
             tbConsultas.UseVisualStyleBackColor = true;
             // 
-            // lstDatos
+            // tbGrilla
             // 
-            lstDatos.FormattingEnabled = true;
-            lstDatos.ItemHeight = 15;
-            lstDatos.Location = new Point(19, 161);
-            lstDatos.Name = "lstDatos";
-            lstDatos.Size = new Size(195, 124);
-            lstDatos.TabIndex = 9;
+            tbGrilla.Controls.Add(dgvDatos);
+            tbGrilla.Location = new Point(4, 24);
+            tbGrilla.Name = "tbGrilla";
+            tbGrilla.Size = new Size(302, 372);
+            tbGrilla.TabIndex = 2;
+            tbGrilla.Text = "Grilla";
+            tbGrilla.UseVisualStyleBackColor = true;
+            // 
+            // dgvDatos
+            // 
+            dgvDatos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDatos.Columns.AddRange(new DataGridViewColumn[] { colMarca, colOrigen, colNumero, colPrecio, colDescripcion });
+            dgvDatos.Location = new Point(3, 17);
+            dgvDatos.Name = "dgvDatos";
+            dgvDatos.Size = new Size(296, 199);
+            dgvDatos.TabIndex = 0;
+            // 
+            // colMarca
+            // 
+            colMarca.HeaderText = "Marca";
+            colMarca.Name = "colMarca";
+            // 
+            // colOrigen
+            // 
+            colOrigen.HeaderText = "Origen";
+            colOrigen.Name = "colOrigen";
+            // 
+            // colNumero
+            // 
+            colNumero.HeaderText = "Numero";
+            colNumero.Name = "colNumero";
+            // 
+            // colPrecio
+            // 
+            colPrecio.HeaderText = "Precio";
+            colPrecio.Name = "colPrecio";
+            // 
+            // colDescripcion
+            // 
+            colDescripcion.HeaderText = "Descripcion";
+            colDescripcion.Name = "colDescripcion";
             // 
             // frmRegistro
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(462, 495);
+            ClientSize = new Size(387, 460);
             Controls.Add(tbcDatos);
             Name = "frmRegistro";
             Text = "Venta De Repuestos";
@@ -320,6 +374,8 @@
             tbRepuestos.PerformLayout();
             tbConsultas.ResumeLayout(false);
             tbConsultas.PerformLayout();
+            tbGrilla.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).EndInit();
             ResumeLayout(false);
         }
 
@@ -348,5 +404,12 @@
         private TabPage tbConsultas;
         private MaskedTextBox mtbPrecio;
         private ListBox lstDatos;
+        private TabPage tbGrilla;
+        private DataGridView dgvDatos;
+        private DataGridViewTextBoxColumn colMarca;
+        private DataGridViewTextBoxColumn colOrigen;
+        private DataGridViewTextBoxColumn colNumero;
+        private DataGridViewTextBoxColumn colPrecio;
+        private DataGridViewTextBoxColumn colDescripcion;
     }
 }
