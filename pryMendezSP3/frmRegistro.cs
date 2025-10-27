@@ -7,7 +7,7 @@ namespace pryMendezSP3
             InitializeComponent();
         }
        
-        string[,] matRespuesto = new string[4, 5];
+        string[,] matRespuesto = new string[100, 100];
 
         int indiceGrabar = 0;
       
@@ -84,6 +84,7 @@ namespace pryMendezSP3
 
             indiceGrabar++;
 
+            
         
         }
 
