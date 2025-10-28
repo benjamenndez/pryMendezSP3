@@ -6,6 +6,11 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>plantilla-logotipo-servicio-automovil-degradado_23-2149727270.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="plantilla-logotipo-servicio-automovil-degradado_23-2149727270.ico" />
+  </ItemGroup>
 
 </Project>

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistro));
             cmbMarca = new ComboBox();
             lblMarcaRepuesto = new Label();
             lblOrigenRepuesto = new Label();
@@ -265,6 +266,7 @@
             btnConsultar.TabIndex = 8;
             btnConsultar.Text = "Consultar";
             btnConsultar.UseVisualStyleBackColor = false;
+            btnConsultar.Click += btnConsultar_Click;
             // 
             // tbcDatos
             // 
@@ -360,9 +362,11 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(387, 460);
+            ClientSize = new Size(372, 443);
             Controls.Add(tbcDatos);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmRegistro";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Venta De Repuestos";
             Load += frmRegistro_Load;
             gbDatosRepuestos.ResumeLayout(false);

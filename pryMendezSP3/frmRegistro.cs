@@ -6,21 +6,33 @@ namespace pryMendezSP3
         {
             InitializeComponent();
         }
-       
+
         string[,] matRespuesto = new string[100, 100];
 
         int indiceGrabar = 0;
-      
+
 
         //definicion de variables
         // static para que no se modifiquen las variables
         // new es instanciar en la memoria
-        public static string[] vecRepuesto = new string[100];
-        float Precio = 0;
-        string Marca;
-        string Origen;
+
+        //float Precio;
+        //string Marca;
+        //string Origen;
         int Numero;
-        string Descripcion;
+        //string Descripcion;
+
+       public struct DatoRepuesto()
+        {
+            public float Precio = 0;
+            public string Marca;
+            public string Origen;
+            public int Numero;
+            public string Descripcion;
+
+        }
+
+        DatoRepuesto[] vecRepuesto = new DatoRepuesto[100];
         int indice = 0;
 
         private void cmbMarca_SelectedIndexChanged(object sender, EventArgs e)
@@ -73,19 +85,46 @@ namespace pryMendezSP3
 
         private void btnIngresar_Click(object sender, EventArgs e)
         {
-            vecRepuesto[indice] = "untexto";
-            indice++;
+            //validamos que el array este lleno
+            if (indice >= vecRepuesto.Length)
+            {
+                MessageBox.Show("el array se encuentra lleno, no se puede grabar más datos."
+                    , "Array lleno", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                btnIngresar.Enabled = false; //deshabilitamos el btnIngresar para no agregar ningun dato nuevo
+                return; //detiene el procedimiento para que no grabe ningun dato
 
-            matRespuesto[indiceGrabar, 0] = "marca";
-            matRespuesto[indiceGrabar, 1] = "origen";
-            matRespuesto[indiceGrabar, 2] = "numero";
-            matRespuesto[indiceGrabar, 3] = "precio";
-            matRespuesto[indiceGrabar, 4] = "descripcion";
+            }
+            //validar que no haya un numero repetido en el array
+            int i = 0;
+            bool existe = false;
 
-            indiceGrabar++;
+            while (i < indice && existe == false) // recorre solo hasta la cantidad cargada y existe sea falso
+            {
+                if (vecRepuesto[i].Numero == Numero)
+                {
+                    existe = true;
+                }
+                i++;
+            }
+            if (existe == true)//validamos si sale del while por repetir numero o no)
+            {
+                MessageBox.Show("ya existe un repuesto con ese numero", "numero repetido",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                //Grabamos los datos
+                vecRepuesto[indice].Marca = cmbMarca.Text;
+                vecRepuesto[indice].Origen = cmbOrigen.Text;
+                vecRepuesto[indice].Numero = Convert.ToInt32(mtbNumero.Text);
+                vecRepuesto[indice].Descripcion = txtDescripcion.Text;
+                vecRepuesto[indice].Precio = Convert.ToInt32(mtbPrecio.Text);
 
-            
-        
+                indice++;
+                
+            }
+              
+
         }
 
         private void frmRegistro_Load(object sender, EventArgs e)
@@ -98,37 +137,37 @@ namespace pryMendezSP3
             cmbMarcaConsultar.Items.Add("(P) Peugeot");
             cmbMarcaConsultar.Items.Add("(f) Fiat");
             cmbMarcaConsultar.Items.Add("(R) Renault");
-        
+
             CargadorDatos();
             MessageBox.Show("Datos Cargados");
 
-                List<string> origenes = new List<string>();
-                List<string> listaMarcas = new List<string>();
+            List<string> origenes = new List<string>();
+            List<string> listaMarcas = new List<string>();
 
-                for (int filas = 0; filas < matRespuesto.GetLength(0); filas++)
+            for (int filas = 0; filas < matRespuesto.GetLength(0); filas++)
+            {
+                dgvDatos.Rows.Add(matRespuesto[filas, 0],
+                    matRespuesto[filas, 1],
+                    matRespuesto[filas, 2],
+                    matRespuesto[filas, 3],
+                    matRespuesto[filas, 4]);
+
+                if (!listaMarcas.Contains(matRespuesto[filas, 0]))
                 {
-                    dgvDatos.Rows.Add(matRespuesto[filas, 0],
-                        matRespuesto[filas, 1],
-                        matRespuesto[filas, 2],
-                        matRespuesto[filas, 3],
-                        matRespuesto[filas, 4]);
-
-                    if (!listaMarcas.Contains(matRespuesto[filas, 0]))
-                    {
-                        listaMarcas.Add(matRespuesto[filas, 0]);
-                    }
-
-                    if (!origenes.Contains(matRespuesto[filas, 1]))
-                    {
-                        origenes.Add(matRespuesto[filas, 1]);
-                    }
+                    listaMarcas.Add(matRespuesto[filas, 0]);
                 }
 
-                //cboMarcaFiltro.DataSource = listaMarcas;
-                //cmbOrigenFiltro.DataSource = origenes;
-
+                if (!origenes.Contains(matRespuesto[filas, 1]))
+                {
+                    origenes.Add(matRespuesto[filas, 1]);
+                }
             }
-         
+
+            //cboMarcaFiltro.DataSource = listaMarcas;
+            //cmbOrigenFiltro.DataSource = origenes;
+
+        }
+       
         private void CargadorDatos()
         {
             // Fila 0
@@ -830,6 +869,36 @@ namespace pryMendezSP3
             matRespuesto[99, 2] = "14145";
             matRespuesto[99, 3] = "12.50";
             matRespuesto[99, 4] = "Ambientador de coche de larga duración.";
+
+        }
+
+        int recorrer = 0;
+        string MarcaSeleccionada = "";
+        string OrigenSeleccionado = "";
+        private void btnConsultar_Click(object sender, EventArgs e)
+        {
+            recorrer = 0;
+            lstDatos.Items.Clear();
+            MarcaSeleccionada = cmbMarca.Text;
+            while (recorrer <= indice)
+            {
+                if (cmbMarca.Text == MarcaSeleccionada && rbImportado.Checked && vecRepuesto[recorrer].Origen =="(I) Importado")
+                {
+                    lstDatos.Items.Add(
+                        "Numero: " + vecRepuesto[recorrer].Numero +
+                        " | Descripción: " + vecRepuesto[recorrer].Descripcion +
+                        " | Precio: " + vecRepuesto[recorrer].Precio);
+
+                }
+                if (vecRepuesto[recorrer].Marca == cmbMarca.Text && rbNacional.Checked && vecRepuesto[recorrer].Origen == "(N) Nacional")
+                {
+                    lstDatos.Items.Add(
+                        "Numero: " + vecRepuesto[recorrer].Numero +
+                        " | Descripción: " + vecRepuesto[recorrer].Descripcion +
+                        " | Precio: " + vecRepuesto[recorrer].Precio);
+                }
+                recorrer++;
+            }
 
         }
     }
